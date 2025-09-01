@@ -1,23 +1,20 @@
-import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
 
 function App() {
+  const[dark,setDark]=useState(true)
+  const btnClick=()=>{
+    setDark(!dark)
+  }
+  
+  const styleB={backgroundColor: dark? "black":"white",
+               color:dark?"white":"black"}
+  const styleD={backgroundColor: dark? "white":"black",
+               color:dark?"black":"white"}
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="App" style={styleD}>
+         <button onClick={btnClick} className='btn' style={styleB}>Change Theme</button>
     </div>
   );
 }
